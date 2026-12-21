@@ -3795,8 +3795,8 @@ int spng_decode_image(spng_ctx *ctx, void *out, size_t len, int fmt, int flags)
             ctx->gamma_lut = ctx->gamma_lut16;
         }
 
-        float screen_gamma = 2.2f;
-        float exponent = file_gamma * screen_gamma;
+        // float screen_gamma = 2.2f;
+        float exponent = file_gamma;// * screen_gamma;
 
         if(FP_ZERO == fpclassify(exponent)) return decode_err(ctx, SPNG_EGAMA);
 
